@@ -70,17 +70,12 @@ function enterGate() {
   if (!btn || btn.disabled) return;
   btn.disabled = true;
   btn.textContent = 'THE JOURNEY BEGINS...';
-  if (typeof google !== 'undefined' && google.script && google.script.run) {
-    google.script.run
-      .withSuccessHandler(function(url) {
-        if (!url) { btn.disabled = false; return; }
-        try { window.top.location.href = url; } catch (e) { window.location.href = url; }
-      })
-      .withFailureHandler(function() {
-        btn.disabled = false;
-        btn.textContent = 'TRY AGAIN ->';
-      })
-      .getAntiGameUrl();
+  const nextUrl = './Rebellisland.html';
+  try {
+    window.location.href = nextUrl;
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'TRY AGAIN ->';
   }
 }
 </script>
